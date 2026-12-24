@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "visidata-gs"
+dynamic = ["version"]
+description = "Browse Google Cloud Storage buckets (gs://) in VisiData"
+readme = "README.md"
+license = "GPL-3.0-only"
+requires-python = ">=3.10"
+dependencies = ["visidata>=3.5", "gcsfs"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.entry-points."visidata.plugins"]
+gs = "visidata_gs"
+
+[tool.setuptools]
+py-modules = ["visidata_gs"]
+
+[tool.setuptools.dynamic]
+version = { attr = "visidata_gs.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
