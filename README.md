@@ -4,12 +4,27 @@ Browse Google Cloud Storage buckets in [VisiData](https://visidata.org), modeled
 
 ## Install
 
-VisiData loads the plugin automatically once it is installed in the same environment:
+Install it into the same environment as VisiData, which then loads it automatically:
 
 ```sh
-uv tool install visidata --with-editable /path/to/visidata-gs   # uv
-pipx inject --editable visidata /path/to/visidata-gs            # pipx
-pip install /path/to/visidata-gs                                # pip
+uv tool install visidata --with git+https://github.com/rupello/visidata-gs   # uv
+pipx inject visidata git+https://github.com/rupello/visidata-gs              # pipx
+pip install git+https://github.com/rupello/visidata-gs                       # pip
+```
+
+The uv command installs VisiData too, or adds the plugin to an existing uv install. It replaces any extras added earlier with `--with`, so list those again to keep them.
+
+To update to the latest commit with uv:
+
+```sh
+uv tool upgrade visidata --reinstall-package visidata-gs
+```
+
+To work on the plugin, install it from a clone so that edits take effect the next time `vd` starts:
+
+```sh
+git clone https://github.com/rupello/visidata-gs
+uv tool install visidata --with-editable ./visidata-gs
 ```
 
 For credentials, run `gcloud auth application-default login` (this is separate from `gcloud auth login`), or set `GOOGLE_APPLICATION_CREDENTIALS`.
